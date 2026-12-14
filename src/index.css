@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --bg-rich: #07050B;
+  --surface-charcoal: #120D1C;
+  --royal-violet: #7C4DFF;
+  --soft-lavender: #CDBDFF;
+  --ivory: #F6F2EA;
+  --champagne: #D6B980;
+}
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-rich);
+    color: var(--ivory);
+    font-family: "Inter", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-rich);
+    color: var(--ivory);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07050B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #271E3D;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7C4DFF;
+  }
+}
+
+/* Faint tactile grain texture */
+.faint-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.032'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Subtle glass surface with 1px border & soft shadow */
+.product-glass {
+  background: linear-gradient(
+    160deg,
+    rgba(18, 13, 28, 0.86) 0%,
+    rgba(18, 13, 28, 0.62) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(205, 189, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Slow silk-like violet light drift for Hero */
+@keyframes silkDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(2.5%, -3%, 0) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+.silk-light-a {
+  animation: silkDrift 16s ease-in-out infinite;
+}
+
+.silk-light-b {
+  animation: silkDrift 22s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .silk-light-a,
+  .silk-light-b {
+    animation: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #D6B980;
+  outline-offset: 3px;
+}
